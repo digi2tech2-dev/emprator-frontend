@@ -858,6 +858,7 @@ const AdminSuppliers = () => {
 
           {form.authType === 'api_key' ? <Input label="مفتاح API" value={form.apiKey} onChange={(event) => setForm({ ...form, apiKey: event.target.value })} className={glowInputClass} /> : null}
           {form.authType === 'bearer_token' ? <Input label="توكن Bearer" type="password" value={form.bearerToken} onChange={(event) => setForm({ ...form, bearerToken: event.target.value })} className={glowInputClass} /> : null}
+          {editing && form.hasApiToken ? <p className="text-xs text-[var(--color-muted)] md:col-span-2">يوجد توكن محفوظ على الخادم. اترك الحقل فارغًا للاحتفاظ به، أو أدخل توكنًا جديدًا لاستبداله.</p> : null}
 
           {form.authType === 'basic_auth' ? (
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">

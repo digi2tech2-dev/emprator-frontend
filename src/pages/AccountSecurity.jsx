@@ -17,7 +17,7 @@ const AccountSecurity = () => {
             title: 'Account Protection',
             subtitle: 'Manage advanced security settings for your account.',
             securityOverview: 'Security Overview',
-            securityHint: 'Keep two-factor authentication enabled to protect your account from unauthorized access.',
+            securityHint: 'Two-factor sign-in verification is required and active for every account.',
             whyMatters: 'Why Account Security Matters',
             protection: 'Account Protection',
             protectionDesc: 'Your account contains sensitive information and financial data. Enabling security features helps prevent unauthorized access.',
@@ -89,7 +89,7 @@ const AccountSecurity = () => {
               </h3>
               <p className="mt-1 text-xs font-medium leading-5 text-amber-900/70 dark:text-amber-300/70">
                 {isEnglish 
-                  ? 'Enable two-factor authentication to add an extra layer of security to your account.'
+                  ? 'A one-time code is sent to your email whenever you sign in.'
                   : 'فعّل المصادقة الثنائية لإضافة طبقة أمان إضافية لحسابك.'}
               </p>
             </div>
@@ -101,7 +101,7 @@ const AccountSecurity = () => {
           <TwoFactorCard
             userId={user?.id}
             email={String(user?.email || '')}
-            twoFactorEnabled={Boolean(user?.twoFactorEnabled ?? user?.isTwoFactorEnabled)}
+            twoFactorEnabled
             emailChangedPending={false}
           />
         </div>

@@ -1,3 +1,4 @@
+import { PrivateImage, PrivateAssetLink } from '../components/ui/PrivateAsset';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
@@ -517,7 +518,7 @@ const PaymentDetails = ({
           className="flex items-center gap-3 border-b border-[color:rgb(var(--color-border-rgb)/0.68)] px-1 pb-4"
         >
           {method.image ? (
-            <img
+            <PrivateImage
               src={resolveImageUrl(method.image)}
               alt={method.name}
               loading="lazy"
@@ -635,11 +636,11 @@ const PaymentDetails = ({
               </div>
             </div>
             <div className="mx-auto max-w-[19rem] border border-[color:rgb(var(--color-border-rgb)/0.62)] bg-white p-3 shadow-sm">
-              <img src={qrCodeUrl} alt={dir === 'rtl' ? 'رمز QR للدفع' : 'Payment QR code'} decoding="async" referrerPolicy="no-referrer" className="aspect-square w-full object-contain" />
+              <PrivateImage src={qrCodeUrl} alt={dir === 'rtl' ? 'رمز QR للدفع' : 'Payment QR code'} decoding="async" referrerPolicy="no-referrer" className="aspect-square w-full object-contain" />
             </div>
-            <a href={qrCodeUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-black text-[var(--color-primary)] underline-offset-4 transition hover:underline">
+            <PrivateAssetLink href={qrCodeUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-black text-[var(--color-primary)] underline-offset-4 transition hover:underline">
               {dir === 'rtl' ? 'فتح الصورة بالحجم الكامل' : 'Open full-size image'}
-            </a>
+            </PrivateAssetLink>
           </motion.section>
         ) : null}
 
